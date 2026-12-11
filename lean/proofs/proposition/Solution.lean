@@ -12,7 +12,10 @@ but the pair {0, 3} at distance 3 is not a central edge, so Y has fewer central 
 
 inductive F980P
   | p0 | p1 | p2 | p3
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance f980FintypeX : Fintype F980P :=
+  ⟨{.p0, .p1, .p2, .p3}, fun x => by cases x <;> simp⟩
 
 def F980P.cls : F980P → Bool
   | .p0 => true
@@ -47,7 +50,10 @@ instance f980UltraX : IsUltrametricDist F980P where
 
 inductive F980Q
   | q0 | q1 | q2 | q3
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance f980FintypeY : Fintype F980Q :=
+  ⟨{.q0, .q1, .q2, .q3}, fun x => by cases x <;> simp⟩
 
 def F980Q.rk : F980Q → ℕ
   | .q0 => 0
@@ -71,7 +77,7 @@ theorem f980_distY (x y : F980Q) : dist x y = f980dY x y := rfl
 
 theorem f980_centerX : centerOfDistances F980P = {0, 1, 2} := by
   ext t
-  simp only [centerOfDistances, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [centerOfDistances, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨-, h⟩
     obtain ⟨y, hy⟩ := h .p0
@@ -95,7 +101,7 @@ theorem f980_centerX : centerOfDistances F980P = {0, 1, 2} := by
 
 theorem f980_centerY : centerOfDistances F980Q = {0, 1, 2} := by
   ext t
-  simp only [centerOfDistances, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [centerOfDistances, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨-, h⟩
     obtain ⟨y, hy⟩ := h .q1
@@ -143,7 +149,7 @@ theorem f980_ncardX : (centralGraph F980P).edgeSet.ncard = 6 := by
 theorem f980_ncardY_lt : (centralGraph F980Q).edgeSet.ncard < 6 := by
   have hsub : (centralGraph F980Q).edgeSet ⊂ (⊤ : SimpleGraph F980Q).edgeSet := by
     rw [Set.ssubset_iff_of_subset (SimpleGraph.edgeSet_subset_edgeSet.mpr le_top)]
-    refine ⟨s(F980Q.q0, F980Q.q3), SimpleGraph.mem_edgeSet.mpr (by simp), ?_⟩
+    refine ⟨s(F980Q.q0, F980Q.q3), by simp, ?_⟩
     rw [SimpleGraph.mem_edgeSet]
     simp only [centralGraph, SimpleGraph.fromRel_adj, f980_centerY, Set.mem_insert_iff,
       Set.mem_singleton_iff, f980_distY]
@@ -155,9 +161,9 @@ theorem f980_ncardY_lt : (centralGraph F980Q).edgeSet.ncard < 6 := by
   omega
 
 theorem wishpool_solution : wishpool_target_prop := by
-  refine ⟨F980P, f980MetricX, inferInstance, f980UltraX, by decide, ?_,
+  refine ⟨F980P, f980MetricX, f980FintypeX, f980UltraX, by decide, ?_,
     ⟨F980P.cls, F980P.ctr, ?_, fun b => by cases b <;> rfl, ?_, ?_⟩,
-    F980Q, f980MetricY, inferInstance, by decide, ?_, ?_⟩
+    F980Q, f980MetricY, f980FintypeY, by decide, ?_, ?_⟩
   · rw [f980_centerX]
     exact Set.ncard_eq_three.mpr ⟨0, 1, 2, by norm_num, by norm_num, by norm_num, rfl⟩
   · simp only [Nat.card_eq_fintype_card]
