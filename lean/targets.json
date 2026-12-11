@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043556-F980-AFourPointCounterexampleToDovgosheyRovenskaConjecture42",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a finite metric space $X$ let $C(X)=\\{t\\ge 0: \\forall x\\in X\\ \\exists y\\in X,\\ d(x,y)=t\\}$ be its center of distances, let the central graph $CG_X$ have vertex set $X$ and an edge $\\{x,y\\}$ ($x\\ne y$) iff $d(x,y)\\in C(X)$, and let the diametrical graph $G_X$ have an edge $\\{x,y\\}$ ($x\\neq y$) iff $d(x,y)=\\operatorname{diam}X$. $X$ is three-central if $|C(X)|=3$. The statement: there exist a 4-point three-central ultrametric space $X$ satisfying (i) $G_X$ is complete bipartite on parts $X_1,X_2$ with $\\min(|X_1|,|X_2|)=2$, and $CG_X=G_X\\cup S_1\\cup S_2$ where $S_i$ is a star on $X_i$ (all edges from one centre vertex of $X_i$ to the other vertices of $X_i$); and a 4-point three-central metric space $Y$ with strictly fewer central edges than $X$, so (ii) '$|E(CG_X)|\\le|E(CG_Y)|$ for every three-central $Y$ with $|Y|=|X|$' fails for $X$. Hence (i)$\\Rightarrow$(ii) of Conjecture 4.2 is false.",
+          "title": "A four-point counterexample to Dovgoshey–Rovenska Conjecture 4.2",
+          "value": "Dovgoshey and Rovenska conjectured that the specific star-plus-bipartite three-central ultrametric structure is exactly the one minimizing the number of central edges among three-central spaces of the same order. A four-point example is the smallest admissible order, so checking it settles the conjecture.\n\nDirect computation with two explicit spaces. The first space consists of the four points 0, 1, 2 and 3, divided into two parts, one formed by 0 and 2 and the other by 1 and 3, with distance one half inside each part and distance one between the parts; its center of distances consists of zero, one half and one, and its central graph is the complete graph on four vertices, with 6 edges. The second space consists of the four real numbers 0, 4, 5 and 9 on the real line; its center of distances consists of 0, 4 and 5, and it has only 4 central edges. The note shows that the failure persists at every order of at least four."
+        },
+        "zh": {
+          "statement": "对有限度量空间 $X$，令 $C(X)=\\{t\\ge 0: \\forall x\\in X\\ \\exists y\\in X,\\ d(x,y)=t\\}$ 为其距离中心；中心图 $CG_X$ 以 $X$ 为顶点集，当且仅当 $d(x,y)\\in C(X)$ 时 $\\{x,y\\}$（$x\\ne y$）为边；直径图 $G_X$ 当且仅当 $d(x,y)=\\operatorname{diam}X$ 时 $\\{x,y\\}$（$x\\neq y$）为边。若 $|C(X)|=3$，称 $X$ 为三中心的。命题：存在一个 4 点三中心超度量空间 $X$ 满足 (i) $G_X$ 是以 $X_1,X_2$ 为两部的完全二部图，$\\min(|X_1|,|X_2|)=2$，且 $CG_X=G_X\\cup S_1\\cup S_2$，其中 $S_i$ 是 $X_i$ 上的星图（$X_i$ 中某个中心顶点与 $X_i$ 其余顶点的所有边）；并且存在一个 4 点三中心度量空间 $Y$，其中心边数严格少于 $X$，因此对 $X$ 而言 (ii)“对每个满足 $|Y|=|X|$ 的三中心 $Y$ 有 $|E(CG_X)|\\le|E(CG_Y)|$”不成立。故猜想 4.2 中的 (i)$\\Rightarrow$(ii) 为假。",
+          "title": "Dovgoshey–Rovenska 猜想 4.2 的四点反例",
+          "value": "Dovgoshey 与 Rovenska 猜想，这种“星图加二部图”结构的三中心超度量空间恰好在同阶三中心空间中使中心边数最小。四点是允许的最小阶，验证它即可否定该猜想。\n\n通过两个显式空间直接计算。第一个空间由 0、1、2、3 四个点组成，分为两部，一部由 0 与 2 构成，另一部由 1 与 3 构成，部内距离为二分之一，跨部距离为一；其距离中心由零、二分之一和一组成，中心图是四个顶点上的完全图，共 6 条边。第二个空间由实直线上的四个实数 0、4、5、9 组成，其距离中心由 0、4、5 组成，仅有 4 条中心边。该文还表明，对每个不小于四的阶数，该反例现象都持续存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 94–95, 84–88",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; it refutes Conjecture 4.2 of Dovgoshey and Rovenska (arXiv:2610.11596v1, Section 4).",
+        "revision": "faee1bab61ca856cffd4b36f6b656307f362ecd5",
+        "sha256": "bcc842ccfe988654235b66cc107dda3f338d6e31c8ad055570b11f4845b5c712"
+      },
+      "state": "preparing",
+      "target_digest": "e550f1d95e32d8becab990729a60613ebff7bb8422998ac93fdb45608b22e299"
+    }
+  }
 }
